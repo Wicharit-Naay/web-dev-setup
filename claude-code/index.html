@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ติดตั้งเครื่องมือก่อนทำระบบจริง</title>
+<meta name="claude:search" content="เว็บสไลด์ภาษาไทยสำหรับสอนติดตั้งเครื่องมือทำระบบบน Windows และ Mac ได้แก่ Git, Node.js, VS Code, Claude Code และ PostgreSQL พร้อมคำสั่งคู่กันสองระบบและปุ่มคัดลอก มีสารบัญ เต็มจอ ซูม ปากกา และบันทึกผู้สอน โทนน้ำเงินฟ้าแถบเฉียง">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/deck.css">
+<noscript><style>html,body{overflow:auto;height:auto;background:white}.viewport,.stage,.zoomer{position:static;transform:none;height:auto;width:1920px;overflow:visible}.slide{position:relative;visibility:visible;opacity:1}.controls,.tools,#ink,.progress,.rotate-hint{display:none}</style></noscript>
+</head>
+<body>
+<main class="viewport" id="viewport">
+<div class="stage" id="stage">
+<div class="zoomer" id="zoomer">
+
+<section class="slide cover" data-title="หน้าปก" id="slide-1">
+  <div class="cover-panel"></div><div class="dots"></div>
+  <div class="cover-content">
+    <span class="eyebrow rv">WORKSHOP · SETUP</span>
+    <h1 class="rv" style="--d:120">ติดตั้งเครื่องมือ<br><em>ก่อนทำระบบจริง</em></h1>
+    <p class="rv" style="--d:240">Git, Node.js, VS Code, Claude Code<br>และฐานข้อมูล PostgreSQL</p>
+    <span class="pill rv" style="--d:360">Windows และ Mac</span>
+  </div>
+  <svg class="cover-art rv" style="--d:240" viewBox="0 0 640 640" role="img" aria-label="หน้าต่างพิมพ์คำสั่งเชื่อมกับฐานข้อมูล">
+    <defs><linearGradient id="hero" x2="1" y2="1"><stop stop-color="#0d2b4e"/><stop offset="1" stop-color="#22a6e4"/></linearGradient></defs>
+    <circle cx="320" cy="320" r="300" fill="url(#hero)" stroke="white" stroke-width="12"/>
+    <rect x="128" y="170" width="330" height="230" rx="18" fill="#07142a" stroke="#9fe0ff" stroke-width="5"/>
+    <path d="M128 218h330" stroke="#9fe0ff" stroke-width="4"/>
+    <g fill="#9fe0ff"><circle cx="156" cy="194" r="7"/><circle cx="180" cy="194" r="7"/><circle cx="204" cy="194" r="7"/></g>
+    <path d="m164 262 34 30-34 30M218 324h64" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#fff" stroke-width="8" fill="#1f63d6"><path d="M372 366v106c0 20 38 36 84 36s84-16 84-36V366"/><path d="M372 419c0 20 38 36 84 36s84-16 84-36" fill="none"/><ellipse cx="456" cy="366" rx="84" ry="36"/></g>
+  </svg>
+  <aside class="notes">เป้าหมายวันนี้: ทุกเครื่องติดตั้งครบ 5 ตัว และได้ลองทำเว็บเล็ก ๆ ที่เก็บข้อมูลลงฐานข้อมูลจริงหนึ่งรอบ ยังไม่ต้องเข้าใจโค้ด ถามก่อนว่าใครใช้ Windows ใครใช้ Mac แล้วจัดให้นั่งใกล้คนที่ใช้ระบบเดียวกัน</aside>
+</section>
+
+<section class="slide" data-title="เครื่องมือ 5 ตัว" id="slide-2">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>OUR TOOLS</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>เครื่องมือ 5 ตัวที่ต้องมี</h3><p>แต่ละตัวทำคนละหน้าที่ และใช้ร่วมกันตอนทำระบบจริง</p></div>
+    <div class="tools5">
+      <article class="rv" style="--d:100"><div class="picture"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="28" cy="22" r="10"/><circle cx="28" cy="78" r="10"/><circle cx="72" cy="40" r="10"/><path d="M28 32v36M72 50c0 16-22 14-40 22"/></svg></div><h4>Git</h4><p>เก็บประวัติโค้ด ย้อนกลับได้เมื่อแก้พลาด</p></article>
+      <article class="rv" style="--d:180"><div class="picture"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 84 30v40L50 90 16 70V30z"/><path d="m43 36 22 14-22 14z"/></svg></div><h4>Node.js</h4><p>รันโค้ดให้กลายเป็นเว็บที่เปิดใช้ได้</p></article>
+      <article class="rv" style="--d:260"><div class="picture"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="18" width="76" height="64" rx="7"/><path d="M34 18v64M46 36h28M46 50h20M46 64h28"/></svg></div><h4>VS Code</h4><p>เปิดดูและแก้ไฟล์ พิมพ์คำสั่งในที่เดียวกัน</p></article>
+      <article class="rv" style="--d:340"><div class="picture"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 20h72v46H48L32 82V66H14z"/><path d="m34 36 10 8-10 8M52 53h16"/></svg></div><h4>Claude Code</h4><p>รับคำสั่งภาษาไทย แล้วเขียนโค้ดให้</p></article>
+      <article class="rv" style="--d:420"><div class="picture"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="24" rx="32" ry="12"/><path d="M18 24v52c0 7 14 12 32 12s32-5 32-12V24M18 50c0 7 14 12 32 12s32-5 32-12"/></svg></div><h4>PostgreSQL</h4><p>เก็บข้อมูลของระบบ เช่น รายชื่อลูกค้า</p></article>
+    </div>
+  </div>
+  <aside class="notes">เทียบกับงานออฟฟิศให้เห็นภาพ: Git คือแฟ้มเก็บงานทุกเวอร์ชัน Node.js คือเครื่องยนต์ VS Code คือโต๊ะทำงาน Claude Code คือผู้ช่วยที่นั่งข้าง ๆ และ PostgreSQL คือตู้เอกสาร</aside>
+</section>
+
+<section class="slide" data-title="แต่ละตัวทำงานต่อกันอย่างไร" id="slide-3">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>HOW IT WORKS</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>แต่ละตัวทำงานต่อกันอย่างไร</h3><p>กล่องสีเข้มคือสิ่งที่จะติดตั้งวันนี้</p></div>
+    <div class="map">
+      <svg class="rv" style="--d:200" width="1720" height="580" viewBox="0 0 1720 580" role="img" aria-label="คุณสั่ง Claude Code เขียนไฟล์โค้ด Node.js รันไฟล์และเก็บข้อมูลใน PostgreSQL ส่วน VS Code เปิดไฟล์และ Git บันทึกประวัติ">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1f63d6"/></marker></defs>
+        <g stroke="#1f63d6" stroke-width="5" fill="none"><path d="M280 95h118" marker-end="url(#ah)"/><path d="M740 95h118" marker-end="url(#ah)"/><path d="M1200 95h118" marker-end="url(#ah)"/><path d="M930 390V194" marker-end="url(#ah)"/><path d="M1130 190v196" marker-end="url(#ah)"/><path d="M1420 194v192" marker-start="url(#ah)" marker-end="url(#ah)"/></g>
+      </svg>
+      <div class="node" style="left:0;top:0;width:280px"><b>คุณ</b><span>บอกสิ่งที่อยากได้</span></div>
+      <div class="node dk" style="left:400px;top:0;width:340px"><b>Claude Code</b><span>เขียนและแก้โค้ด</span></div>
+      <div class="node" style="left:860px;top:0;width:340px"><b>ไฟล์โค้ด</b><span>อยู่ในโฟลเดอร์งาน</span></div>
+      <div class="node dk" style="left:1320px;top:0;width:400px"><b>Node.js</b><span>เปิดเป็นเว็บให้ใช้งาน</span></div>
+      <div class="node dk" style="left:640px;top:390px;width:340px"><b>VS Code</b><span>หน้าจอที่เราใช้ดู</span></div>
+      <div class="node dk" style="left:1020px;top:390px;width:260px"><b>Git</b><span>ประวัติทุกรอบ</span></div>
+      <div class="node dk" style="left:1320px;top:390px;width:400px"><b>PostgreSQL</b><span>ข้อมูลอยู่ที่นี่</span></div>
+      <i style="left:280px;top:36px;width:120px;text-align:center">สั่ง</i><i style="left:740px;top:36px;width:120px;text-align:center">เขียน</i><i style="left:1200px;top:36px;width:120px;text-align:center">รัน</i>
+      <i style="left:700px;top:268px;width:210px;text-align:right">เปิดดูและแก้</i><i style="left:1150px;top:268px">บันทึก</i><i style="left:1440px;top:268px">เก็บและดึงข้อมูล</i>
+    </div>
+  </div>
+  <aside class="notes">เล่าเป็นเรื่องเดียว: เราสั่ง Claude Code เขียนไฟล์ Node.js เปิดไฟล์นั้นเป็นเว็บ เมื่อมีคนกรอกข้อมูล เว็บส่งไปเก็บใน PostgreSQL ระหว่างนั้นเราดูไฟล์ผ่าน VS Code และให้ Git บันทึกทุกครั้งที่งานใช้ได้</aside>
+</section>
+
+<section class="slide" data-title="เช็กเครื่องก่อนติดตั้ง" id="slide-4">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>BEFORE YOU START</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>เช็กเครื่องก่อนติดตั้ง</h3><p>ทำให้ครบก่อนวันเรียน จะได้ไม่เสียเวลาในห้อง</p></div>
+    <table class="tb rv" style="--d:150">
+      <colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+      <thead><tr><th></th><th>Windows</th><th>Mac</th></tr></thead>
+      <tbody>
+      <tr><th>รุ่นของระบบ</th><td>Windows 10 (รุ่น 1809) ขึ้นไป</td><td>macOS 15 (Sequoia) ขึ้นไป</td></tr>
+      <tr><th>ดูรุ่นตรงไหน</th><td>กด <kbd>Windows</kbd> + <kbd>R</kbd> แล้วพิมพ์ <b>winver</b></td><td>เมนู Apple มุมซ้ายบน แล้วเลือก <b>About This Mac</b></td></tr>
+      <tr><th>สิทธิ์ในเครื่อง</th><td colspan="2">ต้องเป็นผู้ดูแลเครื่อง ถ้าเป็นเครื่องบริษัท ให้ขอฝ่ายไอทีไว้ก่อน</td></tr>
+      <tr><th>หน่วยความจำ</th><td colspan="2">แนะนำ RAM 8 GB ขึ้นไป เพราะเปิดหลายโปรแกรมพร้อมกัน</td></tr>
+      <tr class="hot"><th>บัญชี Claude</th><td colspan="2"><b>แบบ Pro ขึ้นไป</b> บัญชีฟรีใช้ Claude Code ไม่ได้</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="notes">ส่งหน้านี้ให้ผู้เรียนล่วงหน้า Homebrew ที่ใช้บน Mac รองรับ macOS 15 ขึ้นไป รุ่น 11 ถึง 14 อาจใช้ได้แต่ไม่อยู่ในการดูแล ถ้าใครใช้รุ่นเก่า ให้ดาวน์โหลดโปรแกรมจากเว็บของแต่ละตัวแทน ขั้นต่ำของ Claude Code คือ RAM 4 GB ส่วน 8 GB เป็นคำแนะนำสำหรับห้องเรียนนี้</aside>
+</section>
+
+<section class="slide" data-title="เปิดหน้าต่างพิมพ์คำสั่ง" id="slide-5">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>OPEN THE TERMINAL</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>เปิดหน้าต่างพิมพ์คำสั่ง</h3><p>เราจะติดตั้งทุกอย่างจากหน้าต่างนี้</p></div>
+    <div class="two">
+      <div class="col rv" style="--d:120"><div class="os win"><span class="name">Windows</span><div class="scr">PS C:\Users\ชื่อคุณ&gt; <u></u></div></div>
+        <ol><li>กดปุ่ม <kbd>Windows</kbd></li><li>พิมพ์ <b>powershell</b> แล้วกด <kbd>Enter</kbd></li><li>วางคำสั่งด้วย <kbd>Ctrl</kbd> + <kbd>V</kbd></li></ol>
+        <p class="nt">บรรทัดต้องขึ้นต้นด้วย <b>PS</b> ถ้าไม่มี แปลว่าเปิดผิดโปรแกรม</p></div>
+      <div class="col rv" style="--d:240"><div class="os mac"><span class="name">Mac</span><div class="scr">ชื่อคุณ@MacBook ~ % <u></u></div></div>
+        <ol><li>กด <kbd>Command</kbd> + <kbd>Space</kbd></li><li>พิมพ์ <b>terminal</b> แล้วกด <kbd>Return</kbd></li><li>วางคำสั่งด้วย <kbd>Command</kbd> + <kbd>V</kbd></li></ol>
+        <p class="nt">เวลาพิมพ์รหัสผ่านเครื่อง หน้าจอจะ<b>ไม่ขึ้นตัวอักษร</b> พิมพ์ต่อให้จบแล้วกด Return</p></div>
+    </div>
+  </div>
+  <aside class="notes">ให้ทุกคนเปิดหน้าต่างค้างไว้ก่อนไปหน้าถัดไป ในสไลด์นี้กล่องคำสั่งมีปุ่มคัดลอก ผู้เรียนเปิดสไลด์บนเครื่องตัวเองแล้วกดคัดลอกได้ ไม่ต้องพิมพ์เอง</aside>
+</section>
+
+<section class="slide" data-title="เตรียมตัวช่วยติดตั้ง" id="slide-6">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>PACKAGE MANAGER</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>เตรียมตัวช่วยติดตั้ง</h3><p>ใช้แทนการไล่ดาวน์โหลดทีละเว็บ</p></div>
+    <div class="two">
+      <div class="col rv" style="--d:120"><div class="os win"><span class="name">Windows มี winget อยู่แล้ว</span><pre>winget --version</pre></div>
+        <p>ขึ้นเลขเวอร์ชันแปลว่าพร้อม</p>
+        <p class="nt">ถ้าไม่รู้จักคำสั่ง ให้เปิด Microsoft Store แล้วอัปเดต <b>App Installer</b></p>
+        <p class="nt">ครั้งแรกอาจถามให้ยอมรับเงื่อนไข พิมพ์ <b>Y</b> แล้วกด Enter</p></div>
+      <div class="col rv" style="--d:240"><div class="os mac"><span class="name">Mac ต้องลง Homebrew ก่อน</span><pre>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</pre></div>
+        <p>เสร็จแล้วเลื่อนดูหัวข้อ <b>Next steps</b> คัดลอกคำสั่งใต้หัวข้อนั้นมาวางให้ครบ แล้วตรวจ</p>
+        <div class="os mac slim"><pre>brew --version</pre></div>
+        <p class="nt">ถ้าข้าม Next steps เครื่องจะไม่รู้จักคำสั่ง <b>brew</b></p></div>
+    </div>
+  </div>
+  <aside class="notes">คน Mac ใช้เวลาขั้นนี้นานกว่า ให้คน Windows ทำข้อ Git ต่อไปก่อนได้ จุดที่พลาดบ่อยที่สุดของ Mac คือไม่ได้ทำ Next steps</aside>
+</section>
+
+<section class="slide" data-title="1 ติดตั้ง Git" id="slide-7">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>INSTALL 1 / 5</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>ติดตั้ง Git</h3><p>เก็บประวัติโค้ด ระบบพังเมื่อไรก็ย้อนกลับไปจุดที่ยังใช้ได้</p></div>
+    <div class="two rv" style="--d:120">
+      <div class="os win"><span class="name">Windows</span><pre>winget install Git.Git</pre></div>
+      <div class="os mac"><span class="name">Mac</span><pre>brew install git</pre></div>
+    </div>
+    <div class="same rv" style="--d:240"><p class="lead"><b>ปิดหน้าต่างแล้วเปิดใหม่</b> จากนั้นพิมพ์เหมือนกันทั้งสองระบบ</p>
+      <div class="os all"><span class="name">ตรวจ</span><pre>git --version</pre></div>
+      <div class="os all nocopy"><span class="name">พิมพ์ชื่อและอีเมลของคุณแทนตัวอย่าง ทำครั้งเดียว</span><pre>git config --global user.name "Somchai"
+git config --global user.email "me@example.com"</pre></div>
+    </div>
+  </div>
+  <aside class="notes">ชื่อและอีเมลเป็นตัวอย่างสมมติ ให้เปลี่ยนเป็นของตัวเอง ถ้าข้ามขั้นนี้ Git จะไม่ยอมบันทึกงาน ย้ำเรื่องปิดแล้วเปิดหน้าต่างใหม่ เพราะต้องทำทุกครั้งหลังติดตั้ง</aside>
+</section>
+
+<section class="slide" data-title="2 ติดตั้ง Node.js" id="slide-8">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>INSTALL 2 / 5</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>ติดตั้ง Node.js</h3><p>รันโค้ดให้เป็นเว็บ และมี npm มาด้วยสำหรับโหลดชิ้นส่วนสำเร็จรูป</p></div>
+    <div class="two rv" style="--d:120">
+      <div class="os win"><span class="name">Windows</span><pre>winget install OpenJS.NodeJS.LTS</pre></div>
+      <div class="os mac"><span class="name">Mac</span><pre>brew install node</pre></div>
+    </div>
+    <div class="same rv" style="--d:240"><p class="lead"><b>ปิดหน้าต่างแล้วเปิดใหม่</b> จากนั้นพิมพ์เหมือนกันทั้งสองระบบ</p>
+      <div class="os all"><span class="name">ตรวจ</span><pre>node --version
+npm --version</pre></div>
+      <p class="nt">ต้องขึ้นเลขครบ 2 บรรทัด เลขของแต่ละคนไม่จำเป็นต้องตรงกัน</p>
+      <p class="nt">Windows ที่ npm ขึ้นตัวแดง ดูวิธีแก้ในหน้า “ปัญหาที่เจอบ่อย”</p>
+    </div>
+  </div>
+  <aside class="notes">LTS คือรุ่นที่ดูแลระยะยาว เหมาะกับระบบที่ใช้งานจริง ฝั่ง Mac ตัวที่ Homebrew ให้มาตอนทำสไลด์นี้เป็นรุ่น 26 ซึ่งเป็น LTS เช่นกัน</aside>
+</section>
+
+<section class="slide" data-title="3 ติดตั้ง VS Code" id="slide-9">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>INSTALL 3 / 5</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>ติดตั้ง VS Code</h3><p>เห็นไฟล์ทั้งระบบ และพิมพ์คำสั่งได้ในโปรแกรมเดียว</p></div>
+    <div class="two rv" style="--d:120">
+      <div class="os win"><span class="name">Windows</span><pre>winget install Microsoft.VisualStudioCode</pre></div>
+      <div class="os mac"><span class="name">Mac</span><pre>brew install --cask visual-studio-code</pre></div>
+    </div>
+    <table class="tb rv" style="--d:240">
+      <colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>
+      <thead><tr><th>ปุ่มที่ใช้ทุกวัน</th><th>Windows</th><th>Mac</th></tr></thead>
+      <tbody>
+      <tr><th>เปิดโฟลเดอร์งาน</th><td><kbd>Ctrl</kbd> + <kbd>K</kbd> แล้ว <kbd>Ctrl</kbd> + <kbd>O</kbd></td><td><kbd>Command</kbd> + <kbd>O</kbd></td></tr>
+      <tr><th>เปิดช่องพิมพ์คำสั่ง</th><td><kbd>Ctrl</kbd> + <kbd>`</kbd></td><td><kbd>Control</kbd> + <kbd>`</kbd></td></tr>
+      <tr><th>บันทึกไฟล์</th><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td><kbd>Command</kbd> + <kbd>S</kbd></td></tr>
+      </tbody>
+    </table>
+    <p class="nt rv" style="--d:320">ปุ่ม <kbd>`</kbd> อยู่มุมซ้ายบน ใกล้เลข 1 ถ้ากดไม่ติด ให้สลับแป้นพิมพ์เป็นภาษาอังกฤษก่อน</p>
+  </div>
+  <aside class="notes">ให้ทุกคนลองเปิดช่องพิมพ์คำสั่งใน VS Code ให้ได้ จากนี้พิมพ์คำสั่งในนั้นแทนหน้าต่างแยกก็ได้ ถ้าหาปุ่มไม่เจอ ใช้เมนู Terminal แล้วเลือก New Terminal</aside>
+</section>
+
+<section class="slide" data-title="4 ติดตั้ง Claude Code" id="slide-10">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>INSTALL 4 / 5</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>ติดตั้ง Claude Code</h3><p>ผู้ช่วยเขียนโค้ด สั่งเป็นภาษาไทยได้</p></div>
+    <div class="two rv" style="--d:120">
+      <div class="os win"><span class="name">Windows</span><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+      <div class="os mac"><span class="name">Mac</span><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+    </div>
+    <div class="same rv" style="--d:240"><p class="lead"><b>ปิดหน้าต่างแล้วเปิดใหม่</b> จากนั้นพิมพ์เหมือนกันทั้งสองระบบ</p>
+      <div class="os all"><span class="name">ตรวจ</span><pre>claude --version</pre></div>
+      <p class="nt">ระหว่างดาวน์โหลดหน้าจอจะนิ่ง ไม่มีแถบบอกความคืบหน้า ให้รอ อย่าเพิ่งปิดหน้าต่าง</p>
+      <p class="nt">ติดตั้งด้วยคำสั่งนี้แล้ว Claude Code จะอัปเดตตัวเองให้</p>
+    </div>
+  </div>
+  <aside class="notes">ตัวนี้ไม่ใช้ winget หรือ brew เพราะแบบนั้นต้องอัปเดตเอง เครื่องหมาย | คือขีดตั้ง ให้กดปุ่มคัดลอกแทนการพิมพ์</aside>
+</section>
+
+<section class="slide" data-title="เปิด Claude Code ครั้งแรก" id="slide-11">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>FIRST LAUNCH</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>เปิด Claude Code ครั้งแรก</h3><p>สร้างโฟลเดอร์งานก่อน แล้วเปิดจากในโฟลเดอร์นั้นเสมอ</p></div>
+    <div class="two rv" style="--d:120">
+      <div class="os win"><span class="name">Windows</span><pre>mkdir C:\projects\my-app
+cd C:\projects\my-app
+claude</pre></div>
+      <div class="os mac"><span class="name">Mac</span><pre>mkdir -p ~/projects/my-app
+cd ~/projects/my-app
+claude</pre></div>
+    </div>
+    <div class="tl3">
+      <article class="rv" style="--d:200"><b>1</b><h4>ล็อกอิน</h4><p>เบราว์เซอร์จะเปิดขึ้นมา เข้าด้วยบัญชี Claude แล้วกลับมาหน้าต่างเดิม</p></article>
+      <article class="rv" style="--d:300"><b>2</b><h4>ลองถาม</h4><p>พิมพ์ว่า “ช่วยอะไรได้บ้าง” ถ้าตอบกลับมา แปลว่าใช้ได้แล้ว</p></article>
+      <article class="rv" style="--d:400"><b>3</b><h4>อ่านก่อนกด Yes</h4><p>ก่อนแก้ไฟล์อาจถามเราก่อน อ่านให้เข้าใจแล้วค่อยอนุญาต</p></article>
+      <article class="rv" style="--d:500"><b>4</b><h4>ออกจากโปรแกรม</h4><p>พิมพ์ <b class="in">/exit</b> แล้วไปติดตั้งฐานข้อมูลต่อ</p></article>
+    </div>
+  </div>
+  <aside class="notes">กด Shift + Tab ใน Claude Code เพื่อเปลี่ยนว่าจะให้ถามก่อนมากหรือน้อย สำหรับมือใหม่ให้ใช้แบบถามก่อนไปก่อน พิมพ์ /help เพื่อดูคำสั่งทั้งหมด</aside>
+</section>
+
+<section class="slide" data-title="5 ติดตั้ง PostgreSQL" id="slide-12">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>INSTALL 5 / 5</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>ติดตั้งฐานข้อมูล PostgreSQL</h3><p>มี pgAdmin มาด้วย ใช้เปิดดูข้อมูลแบบตาราง</p></div>
+    <div class="two rv" style="--d:120">
+      <div class="os win"><span class="name">Windows เปิดหน้าต่างติดตั้งให้เลย</span><pre>winget install PostgreSQL.PostgreSQL.18 -i</pre></div>
+      <div class="os mac"><span class="name">Mac เปิดหน้าดาวน์โหลด แล้วเลือกรุ่น 18</span><pre>open https://postgresql.org/download/macosx</pre></div>
+    </div>
+    <table class="tb rv" style="--d:240">
+      <colgroup><col style="width:24%"><col style="width:76%"></colgroup>
+      <thead><tr><th>หน้าติดตั้ง</th><th>เลือกอะไร เหมือนกันทั้งสองระบบ หน้าอื่นกด Next ได้เลย</th></tr></thead>
+      <tbody>
+      <tr><th>Components</th><td>ติ๊ก PostgreSQL Server, pgAdmin 4 และ Command Line Tools</td></tr>
+      <tr class="hot"><th>Password</th><td>ตั้งด้วยตัวอักษรอังกฤษกับตัวเลข แล้ว<b>จดไว้ทันที</b></td></tr>
+      <tr><th>Port</th><td>ใช้ค่าเดิม 5432</td></tr>
+      <tr><th>หน้าสุดท้าย</th><td>เอาติ๊ก Stack Builder ออก แล้วกด Finish</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="notes">บน Mac ให้กดลิงก์ Download the installer ในหัวข้อ Interactive installer by EDB แล้วเลือกรุ่น 18 ช่อง Mac OS X จากนั้นเปิดไฟล์ที่ดาวน์โหลดมา รหัสผ่านนี้เป็นของผู้ใช้ชื่อ postgres ซึ่งมีสิทธิ์สูงสุดในฐานข้อมูล อย่าใช้รหัสเดียวกับอีเมลหรือธนาคาร</aside>
+</section>
+
+<section class="slide" data-title="สร้างฐานข้อมูลแรก" id="slide-13">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>FIRST DATABASE</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>สร้างฐานข้อมูลแรกด้วย pgAdmin</h3><p>ขั้นตอนเหมือนกันทั้ง Windows และ Mac</p></div>
+    <div class="pg">
+      <ol class="big rv" style="--d:120"><li>เปิดโปรแกรม <b>pgAdmin 4</b></li><li>คลิก <b>Servers</b> แล้วเลือก <b>PostgreSQL 18</b></li><li>ใส่รหัสผ่านที่จดไว้</li><li>คลิกขวาที่ <b>Databases</b> เลือก <b>Create</b> แล้วเลือก <b>Database</b></li><li>ตั้งชื่อ <b>training_db</b> แล้วกด <b>Save</b></li></ol>
+      <div class="win-mock rv" style="--d:240"><div class="bar"><i></i><i></i><i></i><span>pgAdmin 4</span></div>
+        <div class="tree"><p>Servers</p><p style="--l:1">PostgreSQL 18</p><p style="--l:2">Databases</p><p style="--l:3">postgres</p><p style="--l:3"><mark>training_db</mark></p></div>
+        <p class="cap">เห็น training_db ในรายการ แปลว่าสำเร็จ</p></div>
+    </div>
+  </div>
+  <aside class="notes">ฐานข้อมูลชื่อ postgres มีมาให้อยู่แล้ว ไม่ต้องลบและไม่ต้องใช้ ให้ทั้งห้องใช้ชื่อ training_db เหมือนกัน จะได้ใช้คำสั่งเดียวกันในขั้นลองทำระบบ</aside>
+</section>
+
+<section class="slide" data-title="ตรวจให้ครบ 5 ตัว" id="slide-14">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>CHECK ALL</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>ตรวจให้ครบทั้ง 5 ตัว</h3><p>เปิดหน้าต่างพิมพ์คำสั่งใหม่ แล้วพิมพ์ทีละบรรทัด</p></div>
+    <div class="two rv" style="--d:120">
+      <div class="os win tall"><span class="name">Windows</span><pre>git --version
+node --version
+code --version
+claude --version
+Get-Service postgresql*</pre></div>
+      <div class="os mac tall"><span class="name">Mac</span><pre>git --version
+node --version
+code --version
+claude --version
+/Library/PostgreSQL/18/bin/pg_isready</pre></div>
+    </div>
+    <div class="two res rv" style="--d:260">
+      <div><h4>4 บรรทัดแรก</h4><p>ต้องขึ้นเลขเวอร์ชันทุกบรรทัด</p></div>
+      <div><h4>บรรทัดสุดท้าย คือฐานข้อมูล</h4><p>Windows ต้องขึ้น <b>Running</b><br>Mac ต้องขึ้น <b>accepting connections</b></p></div>
+    </div>
+  </div>
+  <aside class="notes">หยุดตรงนี้จนกว่าทุกคนจะผ่านครบ เพราะขั้นต่อไปใช้ทุกตัวพร้อมกัน ให้คนที่ผ่านแล้วช่วยคนข้าง ๆ</aside>
+</section>
+
+<section class="slide" data-title="ปัญหาที่เจอบ่อย" id="slide-15">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>TROUBLESHOOTING</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>ปัญหาที่เจอบ่อย</h3></div>
+    <table class="tb sm rv" style="--d:120">
+      <colgroup><col style="width:28%"><col style="width:38%"><col style="width:34%"></colgroup>
+      <thead><tr><th>อาการ</th><th>Windows</th><th>Mac</th></tr></thead>
+      <tbody>
+      <tr><th>ลงแล้วแต่เครื่องไม่รู้จักคำสั่ง</th><td>ขึ้น <b>is not recognized</b> ให้ปิด PowerShell และ VS Code แล้วเปิดใหม่</td><td>ขึ้น <b>command not found</b> ให้ปิด Terminal แล้วเปิดใหม่</td></tr>
+      <tr><th>ใช้ตัวช่วยติดตั้งไม่ได้</th><td>อัปเดต App Installer ใน Microsoft Store</td><td>ทำคำสั่งใต้ Next steps ของ Homebrew ให้ครบ</td></tr>
+      <tr><th>npm ขึ้น running scripts is disabled</th><td>พิมพ์ <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> แล้วตอบ Y</td><td>ไม่เจอปัญหานี้</td></tr>
+      <tr><th>ฐานข้อมูลไม่ทำงาน</th><td>เปิด Services หา postgresql คลิกขวา เลือก Start</td><td>เปิดเครื่องใหม่ แล้วตรวจอีกครั้ง</td></tr>
+      <tr><th>Claude Code ใช้ไม่ได้</th><td colspan="2">ดูว่าบัญชีเป็นแบบ Pro ขึ้นไป แล้วพิมพ์ <code>/login</code> เพื่อเข้าใหม่</td></tr>
+      <tr><th>pgAdmin บอกว่ารหัสผิด</th><td colspan="2">ดูว่าแป้นพิมพ์เป็นภาษาอังกฤษ และไม่ได้เปิด Caps Lock</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="notes">เปิดหน้านี้ค้างไว้ตอนเดินช่วยผู้เรียน คำสั่ง Set-ExecutionPolicy อนุญาตให้บัญชีผู้ใช้นี้รันสคริปต์ในเครื่องได้ ถ้าเป็นเครื่องบริษัทที่ล็อกไว้ ให้พิมพ์ npm.cmd แทน npm ถ้า Mac ยังไม่รู้จักคำสั่ง claude หลังเปิดใหม่ ให้พิมพ์ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc แล้วเปิด Terminal ใหม่</aside>
+</section>
+
+<section class="slide" data-title="ลองทำระบบเล็ก ๆ" id="slide-16">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>FIRST PROJECT</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>ลองทำระบบเล็ก ๆ ให้ครบทุกตัว</h3><p>เปิด Claude Code ในโฟลเดอร์ my-app แล้ววางคำสั่งนี้</p></div>
+    <div class="os all say rv" style="--d:120"><span class="name">สั่ง Claude Code</span><pre>สร้างเว็บหน้าเดียวด้วย Node.js และ PostgreSQL มีฟอร์มเพิ่มชื่อกับเบอร์โทรลูกค้า บันทึกลงฐานข้อมูล training_db แล้วแสดงรายชื่อทั้งหมด
+อ่านค่าเชื่อมต่อจากไฟล์ .env สร้าง .env.example ให้ฉันกรอกเอง และอย่าให้ .env เข้า Git
+เสร็จแล้วบอกวิธีเปิดเว็บทีละขั้น</pre></div>
+    <div class="tl3">
+      <article class="rv" style="--d:240"><b>1</b><h4>ใส่รหัสผ่านเอง</h4><p>คัดลอก .env.example เป็น .env แล้วกรอกใน VS Code อย่าพิมพ์รหัสในแชท</p></article>
+      <article class="rv" style="--d:340"><b>2</b><h4>เปิดเว็บ</h4><p>ทำตามขั้นตอนที่ Claude Code บอก แล้วเพิ่มลูกค้าสมมติ 2 คน</p></article>
+      <article class="rv" style="--d:440"><b>3</b><h4>ดูข้อมูลจริง</h4><p>เปิด pgAdmin ดูตารางใน training_db ต้องเห็น 2 คนนั้น</p></article>
+      <article class="rv" style="--d:540"><b>4</b><h4>บันทึกงาน</h4><p>สั่งต่อว่า “บันทึกงานนี้ลง Git”</p></article>
+    </div>
+  </div>
+  <aside class="notes">จุดสำคัญคือให้เห็นข้อมูลเดินทางครบ จากหน้าเว็บไปโผล่ใน pgAdmin หน้าตาเว็บของแต่ละคนจะไม่เหมือนกัน เป็นเรื่องปกติ ถ้าขึ้นข้อผิดพลาด ให้คัดลอกข้อความทั้งก้อนไปวางใน Claude Code แล้วบอกให้แก้</aside>
+</section>
+
+<section class="slide closing" data-title="เตรียมทำระบบจริง" id="slide-17">
+  <div class="dots"></div>
+  <div class="closing-copy next">
+    <div class="eyebrow rv">NEXT</div>
+    <h2 class="rv" style="--d:100">เครื่องพร้อมแล้ว</h2>
+    <p class="rv" style="--d:180">ก่อนเริ่มทำระบบจริง คิดคำตอบ 3 ข้อนี้มา</p>
+    <div class="q3"><article class="rv" style="--d:280"><h4>ใครใช้ระบบนี้</h4><p>เช่น พนักงานหน้าร้าน หัวหน้า หรือลูกค้า</p></article><article class="rv" style="--d:380"><h4>ต้องเก็บข้อมูลอะไร</h4><p>เช่น ชื่อลูกค้า รายการงาน วันที่ และสถานะ</p></article><article class="rv" style="--d:480"><h4>หน้าแรกทำอะไรได้</h4><p>เลือกเรื่องเดียวที่ใช้บ่อยที่สุด</p></article></div>
+  </div>
+  <aside class="notes">คำตอบ 3 ข้อนี้คือจุดเริ่มของช่วงถัดไป ข้อแรกกลายเป็นผู้ใช้และสิทธิ์ ข้อสองกลายเป็นตารางในฐานข้อมูล ข้อสามกลายเป็นหน้าแรกที่สั่ง Claude Code ทำ</aside>
+</section>
+
+<canvas id="ink" width="1920" height="1080" aria-hidden="true"></canvas>
+</div>
+</div>
+</main>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<div class="rotate-hint">หมุนจอแนวนอนเพื่ออ่านสไลด์ได้สะดวกขึ้น</div>
+<div id="notes-panel" hidden><b>บันทึกผู้สอน</b><p id="notes-text"></p></div>
+<div id="toast" role="status"></div>
+<nav class="controls" aria-label="ควบคุมสไลด์">
+<button id="prev" aria-label="ก่อนหน้า">←</button><span id="page" role="status"></span><button id="next" aria-label="ถัดไป">→</button>
+<button id="overview">สารบัญ</button><button id="fullscreen">เต็มจอ</button><button id="zoom" aria-pressed="false">ซูม</button><button id="pen" aria-pressed="false">ปากกา</button><button id="notes" aria-pressed="false">บันทึก</button><button id="print">PDF</button>
+</nav>
+<div id="zoom-tools" class="tools" hidden><button id="zoom-out">−</button><span id="zoom-level">100%</span><button id="zoom-in">+</button><button id="zoom-reset">รีเซ็ต</button></div>
+<div id="pen-tools" class="tools" hidden><label>สี <input id="ink-color" type="color" value="#ff3b30"></label><button id="undo">ย้อน</button><button id="clear">ล้าง</button></div>
+<dialog id="overview-dialog"><header><h2>สารบัญสไลด์</h2><button id="close-overview">ปิด ✕</button></header><div id="overview-list"></div></dialog>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

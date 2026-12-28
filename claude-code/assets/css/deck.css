@@ -103,3 +103,8 @@ code{background:var(--ice);padding:2px 8px;border-radius:6px}
 #toast.show{opacity:1}
 @media print{#notes-panel,#toast,.copy{display:none!important}}
 .body>.say{margin-top:32px}
+.fix3{display:grid;gap:30px;margin-top:40px}
+.lead3{font-size:32px;line-height:1.5;color:var(--ink)}
+.web4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:18px}
+.web4 p{border-top:5px solid var(--cyan);padding-top:14px;font-size:28px;line-height:1.5;color:var(--txt)}
+.web4 b{display:block;font-size:34px;color:var(--navy)}

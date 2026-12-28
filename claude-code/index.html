@@ -112,9 +112,9 @@
   <div class="body">
     <div class="intro rv"><h3>เตรียมตัวช่วยติดตั้ง</h3><p>ใช้แทนการไล่ดาวน์โหลดทีละเว็บ</p></div>
     <div class="two">
-      <div class="col rv" style="--d:120"><div class="os win"><span class="name">Windows มี winget อยู่แล้ว</span><pre>winget --version</pre></div>
-        <p>ขึ้นเลขเวอร์ชันแปลว่าพร้อม</p>
-        <p class="nt">ถ้าไม่รู้จักคำสั่ง ให้เปิด Microsoft Store แล้วอัปเดต <b>App Installer</b></p>
+      <div class="col rv" style="--d:120"><div class="os win"><span class="name">Windows เช็กก่อนว่ามี winget ไหม</span><pre>winget --version</pre></div>
+        <p>ขึ้นเลขเวอร์ชัน แปลว่าพร้อม ข้ามไปหน้า 8 ได้เลย</p>
+        <p class="nt">ถ้าขึ้นว่าไม่รู้จักคำสั่ง ทำตาม<b>หน้าถัดไป</b></p>
         <p class="nt">ครั้งแรกอาจถามให้ยอมรับเงื่อนไข พิมพ์ <b>Y</b> แล้วกด Enter</p></div>
       <div class="col rv" style="--d:240"><div class="os mac"><span class="name">Mac ต้องลง Homebrew ก่อน</span><pre>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</pre></div>
         <p>เสร็จแล้วเลื่อนดูหัวข้อ <b>Next steps</b> คัดลอกคำสั่งใต้หัวข้อนั้นมาวางให้ครบ แล้วตรวจ</p>
@@ -125,7 +125,21 @@
   <aside class="notes">คน Mac ใช้เวลาขั้นนี้นานกว่า ให้คน Windows ทำข้อ Git ต่อไปก่อนได้ จุดที่พลาดบ่อยที่สุดของ Mac คือไม่ได้ทำ Next steps</aside>
 </section>
 
-<section class="slide" data-title="1 ติดตั้ง Git" id="slide-7">
+<section class="slide" data-title="ถ้า Windows ไม่มี winget" id="slide-7">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>NO WINGET?</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>ถ้า Windows ไม่มี winget</h3><p>ทำทีละข้อ แล้วเปิด PowerShell ใหม่ พิมพ์ winget --version ถ้าขึ้นเลขแล้วหยุดได้เลย</p></div>
+    <div class="fix3">
+      <div class="os win rv" style="--d:100"><span class="name">1. เปิดใช้ตัวที่ติดมากับเครื่อง</span><pre>Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe</pre></div>
+      <div class="os win rv" style="--d:200"><span class="name">2. ยังไม่ได้ ให้เปิดหน้า App Installer แล้วกดติดตั้ง</span><pre>start https://apps.microsoft.com/detail/9nblggh4nns1</pre></div>
+      <div class="rv" style="--d:300"><p class="lead3"><b>3. ยังไม่ได้อีก</b> ไม่ต้องใช้ winget ก็ได้ ดาวน์โหลดจากเว็บแล้วเปิดไฟล์ติดตั้งเอง</p>
+        <div class="web4"><p><b>Git</b>git-scm.com</p><p><b>Node.js</b>nodejs.org เลือก LTS</p><p><b>VS Code</b>code.visualstudio.com</p><p><b>PostgreSQL</b>postgresql.org</p></div></div>
+    </div>
+  </div>
+  <aside class="notes">หน้านี้เฉพาะคน Windows ที่ไม่มี winget คนอื่นข้ามได้ winget ใช้ได้กับ Windows 10 รุ่น 1809 ขึ้นไป เครื่องบริษัทที่ปิด Microsoft Store ให้ข้ามไปข้อ 3 เลย ส่วน Claude Code ติดตั้งด้วยคำสั่งของตัวเอง ไม่ต้องใช้ winget</aside>
+</section>
+
+<section class="slide" data-title="1 ติดตั้ง Git" id="slide-8">
   <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>INSTALL 1 / 5</h2></header>
   <div class="body">
     <div class="intro rv"><h3>ติดตั้ง Git</h3><p>เก็บประวัติโค้ด ระบบพังเมื่อไรก็ย้อนกลับไปจุดที่ยังใช้ได้</p></div>
@@ -142,7 +156,7 @@ git config --global user.email "me@example.com"</pre></div>
   <aside class="notes">ชื่อและอีเมลเป็นตัวอย่างสมมติ ให้เปลี่ยนเป็นของตัวเอง ถ้าข้ามขั้นนี้ Git จะไม่ยอมบันทึกงาน ย้ำเรื่องปิดแล้วเปิดหน้าต่างใหม่ เพราะต้องทำทุกครั้งหลังติดตั้ง</aside>
 </section>
 
-<section class="slide" data-title="2 ติดตั้ง Node.js" id="slide-8">
+<section class="slide" data-title="2 ติดตั้ง Node.js" id="slide-9">
   <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>INSTALL 2 / 5</h2></header>
   <div class="body">
     <div class="intro rv"><h3>ติดตั้ง Node.js</h3><p>รันโค้ดให้เป็นเว็บ และมี npm มาด้วยสำหรับโหลดชิ้นส่วนสำเร็จรูป</p></div>
@@ -160,7 +174,7 @@ npm --version</pre></div>
   <aside class="notes">LTS คือรุ่นที่ดูแลระยะยาว เหมาะกับระบบที่ใช้งานจริง ฝั่ง Mac ตัวที่ Homebrew ให้มาตอนทำสไลด์นี้เป็นรุ่น 26 ซึ่งเป็น LTS เช่นกัน</aside>
 </section>
 
-<section class="slide" data-title="3 ติดตั้ง VS Code" id="slide-9">
+<section class="slide" data-title="3 ติดตั้ง VS Code" id="slide-10">
   <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>INSTALL 3 / 5</h2></header>
   <div class="body">
     <div class="intro rv"><h3>ติดตั้ง VS Code</h3><p>เห็นไฟล์ทั้งระบบ และพิมพ์คำสั่งได้ในโปรแกรมเดียว</p></div>
@@ -182,7 +196,7 @@ npm --version</pre></div>
   <aside class="notes">ให้ทุกคนลองเปิดช่องพิมพ์คำสั่งใน VS Code ให้ได้ จากนี้พิมพ์คำสั่งในนั้นแทนหน้าต่างแยกก็ได้ ถ้าหาปุ่มไม่เจอ ใช้เมนู Terminal แล้วเลือก New Terminal</aside>
 </section>
 
-<section class="slide" data-title="4 ติดตั้ง Claude Code" id="slide-10">
+<section class="slide" data-title="4 ติดตั้ง Claude Code" id="slide-11">
   <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>INSTALL 4 / 5</h2></header>
   <div class="body">
     <div class="intro rv"><h3>ติดตั้ง Claude Code</h3><p>ผู้ช่วยเขียนโค้ด สั่งเป็นภาษาไทยได้</p></div>
@@ -199,7 +213,7 @@ npm --version</pre></div>
   <aside class="notes">ตัวนี้ไม่ใช้ winget หรือ brew เพราะแบบนั้นต้องอัปเดตเอง เครื่องหมาย | คือขีดตั้ง ให้กดปุ่มคัดลอกแทนการพิมพ์</aside>
 </section>
 
-<section class="slide" data-title="เปิด Claude Code ครั้งแรก" id="slide-11">
+<section class="slide" data-title="เปิด Claude Code ครั้งแรก" id="slide-12">
   <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>FIRST LAUNCH</h2></header>
   <div class="body">
     <div class="intro rv"><h3>เปิด Claude Code ครั้งแรก</h3><p>สร้างโฟลเดอร์งานก่อน แล้วเปิดจากในโฟลเดอร์นั้นเสมอ</p></div>
@@ -221,7 +235,7 @@ claude</pre></div>
   <aside class="notes">กด Shift + Tab ใน Claude Code เพื่อเปลี่ยนว่าจะให้ถามก่อนมากหรือน้อย สำหรับมือใหม่ให้ใช้แบบถามก่อนไปก่อน พิมพ์ /help เพื่อดูคำสั่งทั้งหมด</aside>
 </section>
 
-<section class="slide" data-title="5 ติดตั้ง PostgreSQL" id="slide-12">
+<section class="slide" data-title="5 ติดตั้ง PostgreSQL" id="slide-13">
   <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>INSTALL 5 / 5</h2></header>
   <div class="body">
     <div class="intro rv"><h3>ติดตั้งฐานข้อมูล PostgreSQL</h3><p>มี pgAdmin มาด้วย ใช้เปิดดูข้อมูลแบบตาราง</p></div>
@@ -243,7 +257,7 @@ claude</pre></div>
   <aside class="notes">บน Mac ให้กดลิงก์ Download the installer ในหัวข้อ Interactive installer by EDB แล้วเลือกรุ่น 18 ช่อง Mac OS X จากนั้นเปิดไฟล์ที่ดาวน์โหลดมา รหัสผ่านนี้เป็นของผู้ใช้ชื่อ postgres ซึ่งมีสิทธิ์สูงสุดในฐานข้อมูล อย่าใช้รหัสเดียวกับอีเมลหรือธนาคาร</aside>
 </section>
 
-<section class="slide" data-title="สร้างฐานข้อมูลแรก" id="slide-13">
+<section class="slide" data-title="สร้างฐานข้อมูลแรก" id="slide-14">
   <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>FIRST DATABASE</h2></header>
   <div class="body">
     <div class="intro rv"><h3>สร้างฐานข้อมูลแรกด้วย pgAdmin</h3><p>ขั้นตอนเหมือนกันทั้ง Windows และ Mac</p></div>
@@ -257,7 +271,7 @@ claude</pre></div>
   <aside class="notes">ฐานข้อมูลชื่อ postgres มีมาให้อยู่แล้ว ไม่ต้องลบและไม่ต้องใช้ ให้ทั้งห้องใช้ชื่อ training_db เหมือนกัน จะได้ใช้คำสั่งเดียวกันในขั้นลองทำระบบ</aside>
 </section>
 
-<section class="slide" data-title="ตรวจให้ครบ 5 ตัว" id="slide-14">
+<section class="slide" data-title="ตรวจให้ครบ 5 ตัว" id="slide-15">
   <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>CHECK ALL</h2></header>
   <div class="body">
     <div class="intro rv"><h3>ตรวจให้ครบทั้ง 5 ตัว</h3><p>เปิดหน้าต่างพิมพ์คำสั่งใหม่ แล้วพิมพ์ทีละบรรทัด</p></div>
@@ -281,7 +295,7 @@ claude --version
   <aside class="notes">หยุดตรงนี้จนกว่าทุกคนจะผ่านครบ เพราะขั้นต่อไปใช้ทุกตัวพร้อมกัน ให้คนที่ผ่านแล้วช่วยคนข้าง ๆ</aside>
 </section>
 
-<section class="slide" data-title="ปัญหาที่เจอบ่อย" id="slide-15">
+<section class="slide" data-title="ปัญหาที่เจอบ่อย" id="slide-16">
   <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>TROUBLESHOOTING</h2></header>
   <div class="body">
     <div class="intro rv"><h3>ปัญหาที่เจอบ่อย</h3></div>
@@ -290,7 +304,7 @@ claude --version
       <thead><tr><th>อาการ</th><th>Windows</th><th>Mac</th></tr></thead>
       <tbody>
       <tr><th>ลงแล้วแต่เครื่องไม่รู้จักคำสั่ง</th><td>ขึ้น <b>is not recognized</b> ให้ปิด PowerShell และ VS Code แล้วเปิดใหม่</td><td>ขึ้น <b>command not found</b> ให้ปิด Terminal แล้วเปิดใหม่</td></tr>
-      <tr><th>ใช้ตัวช่วยติดตั้งไม่ได้</th><td>อัปเดต App Installer ใน Microsoft Store</td><td>ทำคำสั่งใต้ Next steps ของ Homebrew ให้ครบ</td></tr>
+      <tr><th>ใช้ตัวช่วยติดตั้งไม่ได้</th><td>ทำตามหน้า 7 “ถ้า Windows ไม่มี winget”</td><td>ทำคำสั่งใต้ Next steps ของ Homebrew ให้ครบ</td></tr>
       <tr><th>npm ขึ้น running scripts is disabled</th><td>พิมพ์ <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> แล้วตอบ Y</td><td>ไม่เจอปัญหานี้</td></tr>
       <tr><th>ฐานข้อมูลไม่ทำงาน</th><td>เปิด Services หา postgresql คลิกขวา เลือก Start</td><td>เปิดเครื่องใหม่ แล้วตรวจอีกครั้ง</td></tr>
       <tr><th>Claude Code ใช้ไม่ได้</th><td colspan="2">ดูว่าบัญชีเป็นแบบ Pro ขึ้นไป แล้วพิมพ์ <code>/login</code> เพื่อเข้าใหม่</td></tr>
@@ -301,7 +315,7 @@ claude --version
   <aside class="notes">เปิดหน้านี้ค้างไว้ตอนเดินช่วยผู้เรียน คำสั่ง Set-ExecutionPolicy อนุญาตให้บัญชีผู้ใช้นี้รันสคริปต์ในเครื่องได้ ถ้าเป็นเครื่องบริษัทที่ล็อกไว้ ให้พิมพ์ npm.cmd แทน npm ถ้า Mac ยังไม่รู้จักคำสั่ง claude หลังเปิดใหม่ ให้พิมพ์ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc แล้วเปิด Terminal ใหม่</aside>
 </section>
 
-<section class="slide" data-title="ลองทำระบบเล็ก ๆ" id="slide-16">
+<section class="slide" data-title="ลองทำระบบเล็ก ๆ" id="slide-17">
   <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>FIRST PROJECT</h2></header>
   <div class="body">
     <div class="intro rv"><h3>ลองทำระบบเล็ก ๆ ให้ครบทุกตัว</h3><p>เปิด Claude Code ในโฟลเดอร์ my-app แล้ววางคำสั่งนี้</p></div>
@@ -318,7 +332,27 @@ claude --version
   <aside class="notes">จุดสำคัญคือให้เห็นข้อมูลเดินทางครบ จากหน้าเว็บไปโผล่ใน pgAdmin หน้าตาเว็บของแต่ละคนจะไม่เหมือนกัน เป็นเรื่องปกติ ถ้าขึ้นข้อผิดพลาด ให้คัดลอกข้อความทั้งก้อนไปวางใน Claude Code แล้วบอกให้แก้</aside>
 </section>
 
-<section class="slide closing" data-title="เตรียมทำระบบจริง" id="slide-17">
+<section class="slide" data-title="เริ่มระบบของตัวเองจากโน้ต" id="slide-18">
+  <header class="hd"><span class="stripes" aria-hidden="true"></span><h2>YOUR OWN PROJECT</h2></header>
+  <div class="body">
+    <div class="intro rv"><h3>เริ่มระบบของตัวเองจากโน้ต</h3><p>จดไว้แค่ไหน วางแค่นั้น ไม่ต้องเรียบเรียงก่อน</p></div>
+    <div class="two">
+      <div class="col rv" style="--d:120"><div class="os all say"><span class="name">1. วางโน้ต แล้วต่อท้ายด้วยประโยคนี้</span><pre>ช่วยเรียงให้หน่อยว่าควรเริ่มทำอะไรก่อน ยังไม่ต้องเขียนโค้ด</pre></div>
+        <div class="os all say"><span class="name">2. อ่านแล้วตรงใจ ค่อยพิมพ์</span><pre>โอเค ทำข้อแรกเลย เสร็จแล้วบอกวิธีลอง</pre></div>
+        <p class="nt">ถ้าไม่ตรง พิมพ์บอกเหมือนคุยกับคน เช่น “ยังไม่เอารายงาน เอาออกบิลก่อน”</p></div>
+      <div class="rv" style="--d:240"><div class="os all say nocopy"><span class="name">ตัวอย่างที่พิมพ์จริง</span><pre>ระบบร้านค้า
+- พิมพ์รายการขาย
+- ออกบิล
+- จดรายจ่าย
+- ดูกำไรแต่ละเดือน
+
+ช่วยเรียงให้หน่อยว่าควรเริ่มทำอะไรก่อน ยังไม่ต้องเขียนโค้ด</pre></div></div>
+    </div>
+  </div>
+  <aside class="notes">ให้ผู้เรียนสร้างโฟลเดอร์ใหม่ก่อนเปิด Claude Code อย่าทำทับ my-app แล้วใช้โน้ตของตัวเองได้เลย สั้นหรือสะกดผิดก็ได้ ย้ำให้ทำทีละข้อ ลองแล้วใช้ได้ค่อยไปข้อต่อไป ใช้ข้อมูลสมมติ และอย่าใส่รหัสผ่าน</aside>
+</section>
+
+<section class="slide closing" data-title="เตรียมทำระบบจริง" id="slide-19">
   <div class="dots"></div>
   <div class="closing-copy next">
     <div class="eyebrow rv">NEXT</div>
